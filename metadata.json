@@ -1,0 +1,8 @@
+{
+  "name": "Atharv Buildcon Group",
+  "description": "Building Legacies. Elevating Lifestyles. Luxury residential real estate developments in Pune, Maharashtra backed by over 25 years of legacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

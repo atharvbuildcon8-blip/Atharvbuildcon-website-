@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "Residential real estate development project by Atharv Buildcon Group.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Name of the residential development."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Verified neighborhood and city location in Pune."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Upcoming", "Ongoing", "Completed"],
+          "description": "Current construction and delivery status."
+        },
+        "configurations": {
+          "type": "array",
+          "description": "Available apartment configurations such as 2 BHK, 3 BHK, 4 BHK."
+        },
+        "availableApartments": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Summary of available apartment units and parking highlights."
+        },
+        "highlights": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500,
+          "description": "Architectural and lifestyle highlights of the development."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Primary architectural photograph or render URL."
+        },
+        "secondaryImageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional secondary architectural or amenity photograph URL."
+        },
+        "amenities": {
+          "type": "array",
+          "description": "List of verified amenities in the project."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the project is highlighted on the homepage."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display sort order."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the admin who created or updated the project."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "location",
+        "status",
+        "configurations",
+        "availableApartments",
+        "highlights",
+        "imageUrl",
+        "featured",
+        "sortOrder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer property enquiry, callback request, or site visit booking.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+()\\-\\s]{7,20}$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "projectName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "configuration": {
+          "type": "string",
+          "enum": ["2 BHK", "3 BHK", "4 BHK", "1 & 2 BHK", "Other"]
+        },
+        "enquiryType": {
+          "type": "string",
+          "enum": ["Enquiry", "Site Visit", "Callback"]
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Scheduled", "Closed"]
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "email",
+        "projectName",
+        "configuration",
+        "enquiryType",
+        "status",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompanySettings": {
+      "title": "CompanySettings",
+      "description": "Verified contact details and social links managed by Atharv Buildcon Group admins.",
+      "type": "object",
+      "properties": {
+        "companyName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "companyName",
+        "email",
+        "address",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile synced from Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "lastLoginAt"]
+    },
+    "SavedLayout": {
+      "title": "SavedLayout",
+      "description": "Customized architectural SVG floor layout saved by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["2 BHK", "3 BHK", "4 BHK", "Custom"]
+        },
+        "svgContent": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 200000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "title",
+        "category",
+        "svgContent",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Publicly readable catalog of residential projects; writable only by verified admins."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Property enquiries and site visit bookings; creatable by visitors/buyers, readable by owners and admins, updatable only by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CompanySettings" },
+      "description": "Verified company contact settings at /settings/company."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile records restricted to owner or admin."
+    },
+    "/savedLayouts/{layoutId}": {
+      "schema": { "$ref": "#/entities/SavedLayout" },
+      "description": "User-saved customized SVG floor plan layouts."
+    }
+  }
+}
